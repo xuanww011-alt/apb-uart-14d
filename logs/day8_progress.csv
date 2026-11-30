@@ -1,0 +1,8 @@
+item,status,command_or_evidence,notes
+Protocol_read,TODO,,
+APB_registers,TODO,make -f day8.mk day8-regs,
+APB_TOP_DEPTH4,TODO,make -f day8.mk day8-top,
+APB_TOP_DEPTH5,TODO,make -f day8.mk day8-top5,
+Day7_regression,TODO,make -f day8.mk day8-regress,
+Waveform_review,TODO,make -f day8.mk day8-wave,
+Git_commit,TODO,,

@@ -12,9 +12,20 @@ day12-checker: | build
 		-o build/day12_checker.vvp $(RTL_FILES) tb/day12_apb_checker.sv tb/tb_day12_apb_contract.sv
 	$(VVP) build/day12_checker.vvp
 
-day12-regress:
-	$(MAKE) -f day10.mk day10-layered4 day10-layered5
-	@echo 'Reminder: rerun your customized Day11 DEPTH=4/5 regression separately.'
+day12-regress: | build
+	$(IVERILOG) -g2012 -Wall -s tb_day12_layered \
+		-Ptb_day12_layered.DEPTH=4 \
+		-o build/day12_layered4.vvp \
+		$(RTL_FILES) tb/tb_day12_layered.sv
+	$(VVP) build/day12_layered4.vvp
+
+	$(IVERILOG) -g2012 -Wall -s tb_day12_layered \
+		-Ptb_day12_layered.DEPTH=5 \
+		-o build/day12_layered5.vvp \
+		$(RTL_FILES) tb/tb_day12_layered.sv
+	$(VVP) build/day12_layered5.vvp
+
+	@echo '[PASS] Day12 layered regression DEPTH=4/5'
 
 day12-synth-uart: | build
 	$(YOSYS) -Q -T -l build/day12_yosys_uart.log -p 'read_verilog -sv rtl/uart_tx.sv; synth -top uart_tx; stat; write_verilog -noattr build/day12_uart_netlist.v'
@@ -28,6 +39,5 @@ day12-report: | build
 day12-lint:
 	verilator --lint-only -Wno-fatal --top-module apb_uart_top $(RTL_FILES)
 
-day12: day12-checker day12-regress day12-report
-	@echo '[PASS] Day 12 checker, core regression and coverage report generated'
-	@echo 'Run day12-synth-uart and day12-synth-top separately for generic synthesis.'
+day12: day12-checker day12-regress
+	@echo '[PASS] Day12 APB checker and layered regression'
